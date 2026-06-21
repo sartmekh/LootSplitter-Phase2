@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Matvii K.">
+    <title>Dungeon Loot Splitter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <header class="header">
+            <h1>Dungeon Loot Splitter.</h1>
+        </header>
+
+        <section class="panel">
+            <h2>Party Setup</h2>
+            <label for="sizeInput">Number of Party Members:</label>
+            <input type="number" id="sizeInput" class="party" min="1" step="1" value="1" required>
+            <p id="partyMessage"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Add Loot</h2>
+
+            <label for="lootName">Loot Name:</label>
+            <input type="text" id="lootName" required>
+            
+            <label for="lootValue">Loot Value:</label>
+            <input type="number" id="lootValue" min="0" step="0.01" required>
+
+            <label for="lootQuantity">Quantity:</label>
+            <input type="number" id="lootQuantity" min="1" step="1" value="1" required>
+
+            <button id="lootBtn">Add Loot</button>
+            <p id="lootMessage"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Loot List</h2>
+            <div id="noLootMessage">No loot added.</div>
+
+            <div class="loot-table">
+                <div class="loot-header">Name</div>
+                <div class="loot-header">Value</div>
+                <div class="loot-header">Quantity</div>
+                <div class="loot-header">Remove</div>
+
+                <div id="lootRows"></div>
+            </div>
+
+            <p id="listTotalRow" class="total-row hidden">Total Loot: <span id="listTotalValue">$0.00</span></p>
+        </section>
+
+        <section class="panel">
+            <h2>Split Loot</h2>
+            <button id="splitBtn" disabled>Split Loot</button>
+            <div id="splitResults" class="results hidden">
+                <p>Total Loot <span id="splitTotalValue">$0.00</span></p>
+                <p>Loot Per Party Member <span id="perPersonValue">$0.00</span></p>
+            </div>
+        </section>
+
+        <section class="panel reflection">
+            <h2>Logic Explanation</h2>
+            <p>
+                This project uses the lootItems array as one, global storage of data to keep, display and calculate the information.
+                Each loot object stores a name, value, and quantity. The code does not store the calculated numbers in variables
+                but rather the interface changes from the data from the array and the current party size.
+            </p>
+            <p>
+                Quantity input was added to the add item panel so several loot items can be added to the list
+                and total value without repeat input. The updateUI function uses a for loop to calculate total value by multiplying
+                quantity of the object by it's value in the array. The same function renders the loot table with a Remove button near
+                each item, updates the total value, and calculates the loot per party member.
+            </p>
+            <p>
+                If there is no loot, item's input value is invalid or the party size is invalid number, the results and
+                the loot table are hidden.
+                When loot is added or removed updateUI is run again so the screen matches the current state of the array.
+            </p>
+            <p>
+                Empty names, missing values, negative values, invalid quantities, and invalid party sizes are checked before
+                calculations or array updates are allowed.
+                When a Remove button is clicked splice removes chosen item from the array.
+            </p>
+            <p>
+                This version of the project is specially made for Phase 2 asignment. The Phase 1 version
+                includes several extra bonus features, different ui and somewhat different javascript functionality, though with similar results.
+                Phase 2 is made with quantity property, all in one ui update, no extra financial systems and design that's closer to initial plan for interface.
+            </p>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
